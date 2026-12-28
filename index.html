@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="referrer" content="no-referrer">
+  <title>Alarm Bot · Пульт</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar"><h1><span class="brand" data-icon="clock"></span> Alarm Bot</h1>
+      <button id="stop" class="stop"><span class="square"></span>Стоп</button>
+    </div>
+    <nav aria-label="Разделы">
+      <button data-tab="alarms" aria-pressed="true">Будильник</button>
+      <button data-tab="pranks" aria-pressed="false">Пранки</button>
+      <button data-tab="computer" aria-pressed="false">ПК</button>
+    </nav>
+  </header>
+  <main>
+    <section id="alarms" aria-label="Будильник">
+      <div class="sky">
+        <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="dawn" x2="0.13" y2="1">
+              <stop stop-color="#262043"/><stop offset=".40" stop-color="#795589"/>
+              <stop offset=".68" stop-color="#e48079"/><stop offset="1" stop-color="#ffc771"/>
+            </linearGradient>
+            <linearGradient id="shadow"><stop stop-color="#171629" stop-opacity=".95"/><stop offset="1" stop-color="#19172b" stop-opacity="0"/></linearGradient>
+            <radialGradient id="halo"><stop stop-color="#ffe398" stop-opacity=".96"/><stop offset="1" stop-color="#ff9850" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path fill="url(#dawn)" d="M0 0H400V150H0Z"/>
+          <g fill="#fbe5da"><circle cx="164" cy="21" r="1"/><circle cx="285" cy="21" r="1"/><circle cx="355" cy="34" r="1.3"/><circle cx="221" cy="46" r=".8"/><path d="M237 12l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/></g>
+          <circle fill="url(#halo)" cx="308" cy="94" r="97"/>
+          <circle fill="#ffeaac" cx="308" cy="94" r="33"/>
+          <g fill="none" stroke="#fff2bd" stroke-width=".8" opacity=".4"><circle cx="308" cy="94" r="49"/><circle cx="308" cy="94" r="65"/></g>
+          <path fill="#865279" d="M0 92L110 70 160 91 194 83 230 96 262 91 301 113 363 87 400 90V150H0Z"/>
+          <path fill="#49345c" d="M0 100L122 86 165 101 209 90 255 110 275 106 301 118 347 104 400 67V150H0Z"/>
+          <path fill="#2e2743" d="M0 95L97 112 182 94 231 111 269 119 289 128 334 117 370 100 400 93V150H0Z"/>
+          <path fill="#1f1d31" d="M0 110L120 98 213 126 237 123 310 144 366 123 400 119V150H0Z"/>
+          <path fill="url(#shadow)" d="M0 0H290V150H0Z"/>
+        </svg>
+        <label for="time">Время на ПК</label>
+        <div class="clock"><input id="time" type="time" lang="ru-RU" value="07:30" required aria-label="Время на ПК"><span data-icon="edit"></span></div>
+      </div>
+      <div class="heading"><h2>Повтор</h2><button class="link" id="reset">Сбросить</button></div>
+      <div class="options" id="presets" aria-label="Повтор">
+        <button data-days="" aria-pressed="true">Разово</button><button data-days="01234">Будни</button>
+        <button data-days="56">Выходные</button><button data-days="0123456">Все дни</button>
+      </div>
+      <div id="days" class="options" aria-label="Дни недели"></div>
+      <h2>Сигнал</h2>
+      <div id="modes" class="options">
+        <button data-val="quiet" aria-pressed="true"><span data-icon="sun"></span>Рассвет</button>
+        <button data-val="alarm"><span data-icon="speaker"></span>Сирена</button>
+      </div>
+      <p class="hint" id="modeHint">За 2 минуты от тихого звука до скримера и сирены.</p>
+      <h2>Как выключить</h2>
+      <div class="options challenges" id="challenge">
+        <button data-val="" aria-pressed="true"><span data-icon="tap"></span>Нажать<small>Один раз</small></button>
+        <button data-val="run"><span data-icon="target"></span>Поймай<small>Кнопка ×5</small></button>
+        <button data-val="math"><span data-icon="calc"></span>Реши<small>3 примера</small></button>
+      </div>
+      <button id="schedule" class="primary">Поставить на 07:30</button>
+      <div class="options"><button id="now" data-icon="play">Сейчас</button><button data-cmd="/list" data-icon="list">Расписание</button></div>
+    </section>
+    <section id="pranks" hidden aria-label="Пранки">
+      <h2>Эффекты</h2>
+      <div class="tiles" id="effects"></div>
+      <h2>Голос и текст</h2>
+      <div class="tiles" id="messages"></div>
+      <p class="hint">Для своей картинки отправь боту PNG с подписью /scream. Используй эффекты с согласия людей у ПК.</p>
+    </section>
+    <section id="computer" hidden aria-label="Управление ПК">
+      <div class="heading"><h2>Громкость</h2><output for="volume" id="percent">30%</output></div>
+      <input type="range" id="volume" aria-label="Установить громкость" min="0" max="100" value="30">
+      <button id="apply" class="primary">Установить 30%</button>
+      <div class="options"><button data-cmd="/mute" data-icon="mute">Без звука</button><button data-cmd="/unmute" data-icon="speaker">Включить</button></div>
+      <h2>Будильники</h2>
+      <div class="tiles">
+        <button data-cmd="/list" data-icon="list">Расписание<small>Все будильники</small></button>
+        <button id="cancel" data-icon="delete">Удалить<small>По времени</small></button>
+        <button id="antisleep" data-icon="moon">Анти-сон<small>Через 5 минут</small></button>
+        <button data-cmd="/awake" data-icon="sun">Я встал<small>Подтвердить</small></button>
+      </div>
+      <button class="wide" data-cmd="/status" data-icon="monitor">Статус ПК и текущая громкость</button>
+    </section>
+    <footer id="footer">Ответ бота придёт в чат Telegram</footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="title">
+    <form id="settings">
+      <div class="heading"><h2 id="title"></h2><button id="close" aria-label="Закрыть" type="button" data-icon="x"></button></div>
+      <p id="note" class="hint"></p>
+      <div id="fields"></div>
+      <button class="primary" id="submit" type="submit">Отправить</button>
+      <p id="result" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

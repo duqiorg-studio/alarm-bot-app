@@ -1,0 +1,66 @@
+:root {color-scheme:dark; --bg:#101114; --panel:#1c1e23; --border:#303239; --text:#f6f7fb; --dim:#aaadb8; --accent:#bcf677; --pad:clamp(12px,4.5vw,25px); font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Liberation Sans",system-ui,sans-serif; background:var(--bg); color:var(--text)}
+* {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body {max-width:530px; margin:auto; padding:0 var(--pad) calc(env(safe-area-inset-bottom) + 18px)}
+button,input,textarea,select {font:inherit; color:inherit; min-width:0}
+button {cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; padding:10px; min-height:44px; background:var(--panel); border:1px solid var(--border); border-radius:14px; font-weight:600; font-size:14px; transition:background .12s, transform .12s; touch-action:manipulation}
+button:active {transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+button:disabled {opacity:.65}
+button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:#253021}
+header {position:sticky; top:0; z-index:2; background:var(--bg); padding:calc(env(safe-area-inset-top) + 13px) 0 13px}
+.bar,.heading,h1,.clock {display:flex;align-items:center;justify-content:space-between}
+h1 {margin:0;gap:10px;font-size:22px;letter-spacing:-.8px;font-weight:760}
+.brand {background:var(--accent);border-radius:11px;width:34px;height:34px;display:grid;place-items:center;color:#14220b}
+.icon {display:block;width:21px;height:21px;flex-shrink:0;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.stop {border:none;color:#ff908c;background:#361f23;padding:9px 16px;min-height:38px;border-radius:22px}
+.square {background:currentColor;width:10px;height:10px;border-radius:2px}
+nav,.options {display:flex;gap:7px;align-items:stretch}
+nav {margin-top:13px;border-radius:15px;background:#1a1b1f;padding:4px;gap:2px}
+nav button,.options button {flex:1;padding-inline:3px}
+nav button {border:none;color:var(--dim);background:transparent;min-height:38px;border-radius:11px;padding:8px 0}
+nav button[aria-pressed=true] {color:var(--text);background:#33353d;box-shadow:0 1px 5px #0002}
+.sky {position:relative;overflow:hidden;border-radius:21px;padding:clamp(16px,5vw,26px);height:clamp(120px,34vw,165px);display:flex;justify-content:center;align-items:start;isolation:isolate}
+.sky>svg {width:100%;height:100%;inset:0;position:absolute;z-index:-1}
+.sky label {position:absolute;left:6%;top:19%;font-size:14px;font-weight:600;color:#f2e7fa}
+.clock {position:absolute;left:6%;top:33%;font-variant-numeric:tabular-nums;gap:8px;cursor:pointer}
+.clock input {display:block;padding:0;appearance:none;-webkit-appearance:none;background:none;border:0;color:white;letter-spacing:-2px;font-size:clamp(36px,12vw,59px);font-weight:680;cursor:pointer;line-height:1.24}
+.clock input::-webkit-date-and-time-value {text-align:left}
+.clock input::-webkit-calendar-picker-indicator {display:none}
+.clock input::-webkit-datetime-edit {padding:0}
+.clock input::-webkit-datetime-edit-fields-wrapper {padding:0}
+.clock .icon {width:17px;color:#ffecfa}
+h2 {font-size:16px;letter-spacing:-.25px;margin:18px 0 10px;font-weight:650}
+section>h2:first-child {margin-top:4px}
+.heading {margin:16px 0 10px}
+.heading h2 {margin:0}
+.link {border:none;background:none;color:var(--dim);font-size:13px;padding:0;min-height:24px}
+#presets button {font-size:13px;min-height:39px;border-radius:12px}
+#days {margin-top:8px;gap:6px}
+#days button {font-size:13px;min-height:38px;padding:4px;border-radius:50px}
+#days button[aria-pressed=true] {background:var(--accent);color:#18210e}
+.hint,footer,small {color:var(--dim);font-weight:400;font-size:13px;line-height:1.4;margin:8px 0}
+footer {text-align:center;margin:15px 0 0}
+.challenges button {flex-direction:column;gap:2px;padding-block:12px}
+.challenges .icon {margin-bottom:5px;width:24px;height:24px}
+.challenges button[aria-pressed=true] small {color:#b0cda0}
+small {margin:0;font-size:12px}
+.primary,.wide {width:100%;font-size:16px;margin:18px 0 9px;min-height:51px;border-radius:16px}
+.primary {color:#122006;background:var(--accent);font-weight:720;border:none}
+.tiles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles button {flex-direction:column;align-items:start;text-align:left;gap:3px;padding:14px 12px;font-size:15px;line-height:1.2;overflow-wrap:anywhere;border-radius:17px}
+.tiles .icon {color:var(--accent);width:25px;height:25px;margin-bottom:9px}
+#effects button:nth-child(4n+1) .icon,#effects button:nth-child(4n) .icon {color:#ff9d87}
+#messages .icon,#effects button:nth-child(2) .icon {color:#c3a2ff}
+output {color:var(--accent);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range] {width:100%;margin:0;accent-color:var(--accent);height:40px}
+#apply {margin-top:6px}
+dialog {background:#191b20;color:var(--text);border:1px solid var(--border);border-radius:24px 24px 0 0;padding:16px var(--pad) calc(env(safe-area-inset-bottom) + 15px);width:min(100%,520px);max-width:100%;margin:auto auto 0}
+dialog::backdrop {background:#030408bd;backdrop-filter:blur(4px)}
+dialog .heading {margin:0 0 10px}
+dialog h2 {font-size:21px}
+#close {border-radius:50%;height:36px;width:36px;min-height:0;background:#2c2d33;border:0}
+#fields label {display:block;margin:14px 0;font-weight:600;font-size:14px}
+#fields input,select,textarea {display:block;margin-top:8px;border:1px solid #3b3d43;border-radius:12px;background:#101114;width:100%;min-height:46px;padding:10px;font-weight:400;font-size:16px}
+#result {margin:0;text-align:center;overflow-wrap:anywhere;white-space:pre-wrap}
+@media (max-width:360px) {nav button,#presets button {font-size:12px}.options {gap:4px}small {font-size:11px}.tiles button {padding:12px 9px;font-size:14px}}
+@media (max-height:550px) {header {position:static}}

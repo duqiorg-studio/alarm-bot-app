@@ -137,7 +137,7 @@ for (const id of ['modes','challenge']) {
   for (const btn of $(id).children) {
     btn.onclick = () => {
       for (const other of $(id).children) other.setAttribute('aria-pressed',other === btn);
-      $('modeHint').textContent = active('modes').dataset.val === 'alarm' ? 'Громкая сирена сразу после запуска.' : 'За 2 минуты от тихого звука до скримера и сирены.';
+      $('modeHint').textContent = active('modes').dataset.val === 'alarm' ? 'Громкая сирена сразу после запуска.' : 'Через 2 минуты скример включит звук на 100%, затем продолжится сирена.';
     };
   }
 }
@@ -165,6 +165,7 @@ $('now').onclick = () => alarm(true);
 const faces = [
   'Призрак','Демон','Кукла','Оскал','Циклоп','Паук','Глитч',
   'Оборотень','Банши','Богомол','Рогач','Шут','Фантом','Механик','Легион',
+  'Клешня','Филин','Пиранья','Кобра','Таран',
 ]
   .map((name, i) => [`#${i+1}`, `#${i+1} · ${name}`]);
 const scenes = {
@@ -174,27 +175,33 @@ const scenes = {
   scan: ['Сонный сканер','Шуточный диагноз'],
 };
 function effect(kind, title) {
-  const warn = 'Лицо резко выпрыгнет на экран ПК под громкий звук. Остановка — Esc.';
+  const warn = 'Скример временно включит звук на ПК на 100%. Остановка — Esc.';
   if (kind in scenes) {
     const hint = 'Анимация на ПК. Остановить можно кнопкой «Стоп» или Esc.';
     sheet(title, hint, () => `/${kind} ${seconds.value} ${end.value}`.trim());
     const seconds = number('Секунды · от 4 до 60',10,4,60);
     const end = choice('В конце',[['','Без скримера'],['scream','Случайный скример'],...faces]);
-    end.onchange = () => { $('note').textContent = end.value ? hint + ' В конце — резкое приближение и громкий звук.' : hint; };
+    end.onchange = () => { $('note').textContent = end.value ? hint + ' В конце скример включит звук на 100%.' : hint; };
   } else if (kind === 'scream') {
     sheet(title, warn, () => ['/scream', face.value, seconds.value === '0' ? '' : seconds.value].filter(Boolean).join(' '));
     const face = choice('Вариант', [['','Случайный'],...faces]);
     const seconds = number('Секунды · 0 — один крик',0,0,30);
   } else if (kind === 'trap') {
-    sheet(title,'До 5 минут. Сработает при следующем вводе. Нужно разрешение ALARM_ACTIVITY на ПК.', () => `/trap ${variant.value}`.trim());
+    const hint = 'До 5 минут. Сработает при следующем вводе. Нужно разрешение ALARM_ACTIVITY на ПК.';
+    sheet(title, hint + ' ' + warn, () => `/trap ${variant.value}`.trim());
     const variant = choice('Действие', [['','Случайный скример'],...faces,['bsod','Синий экран'],['update','Обновление со скримером'],['off','Снять засаду']]);
+    variant.onchange = () => {
+      $('note').textContent = ['bsod','off'].includes(variant.value) ? hint : hint + ' ' + warn;
+    };
   } else if (kind === 'knock') {
     sheet(title,'Для серии — 5 повторов с интервалами от 25 до 75 секунд.', () => `/knock ${side.value}`.trim());
     const side = choice('Звук', [['','По центру'],['left','Слева'],['right','Справа'],['loop','Серия'],['off','Остановить']]);
   } else if (kind === 'bsod' || kind === 'fakeupdate') {
-    sheet(title,'Имитация на экране ПК. Система не перезагрузится.', () => `/${kind} ${seconds.value}${end?.value || ''}`);
+    const hint = 'Имитация на экране ПК. Система не перезагрузится.';
+    sheet(title, hint, () => `/${kind} ${seconds.value}${end?.value || ''}`);
     const seconds = number('Секунды',15,4,120);
     const end = kind === 'fakeupdate' ? choice('В конце',[[' quiet','Без скримера'],['','Скример']]) : null;
+    if (end) end.onchange = () => { $('note').textContent = end.value ? hint : hint + ' ' + warn; };
   } else {
     sheet(title,'До 260 символов. Текст будет отправлен боту.', () => {
       const text = input.value.replace(/\s+/g,' ').trim();

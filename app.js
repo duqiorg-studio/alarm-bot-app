@@ -21,6 +21,10 @@ const icons = {
   target: 'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18ZM12 1v6m0 10v6M1 12h6m10 0h6M11 12h2',
   calc: 'M3 7h7M6.5 3.5v7M14 7h7M4 15l5 5m0-5-5 5m10-4h7m-7 4h7',
   play: 'M6 4v16l14-8Z', list: 'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+  cats: 'M3 11V3l6 4a12 12 0 0 1 6 0l6-4v8a9 8 0 1 1-18 0ZM8 12v1m8-1v1m-5 2h2l-1 1Z',
+  eyes: 'M2 12Q12 -3 22 12Q12 27 2 12ZM9 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0',
+  signal: 'M3 7h18v13H3ZM7 2l5 5 5-5M8 11v5m4-5v5m4-5v5',
+  scan: 'M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M2 12h20M9 8h1m4 0h1m-5 8h4',
   ghost: 'M4 21V10a8 8 0 0 1 16 0v11l-4-3-4 3-4-3ZM9 9v2m6-2v2m-5 4q2-2 4 0',
   door: 'M3 21h18M5 21V3h14v18M9 12v2',
   monitor: 'M3 4h18v13H3ZM12 17v4m-5 0h10',
@@ -158,15 +162,29 @@ function alarm(now) {
 $('schedule').onclick = () => alarm(false);
 $('now').onclick = () => alarm(true);
 
+const faces = ['Призрак','Демон','Кукла','Оскал','Циклоп','Паук','Глитч']
+  .map((name, i) => [`#${i+1}`, `#${i+1} · ${name}`]);
+const scenes = {
+  cats: ['Котопад','Коты заполняют экран'],
+  eyes: ['Глаза','Взгляды из темноты'],
+  signal: ['Нет сигнала','Помехи на экране'],
+  scan: ['Сонный сканер','Шуточный диагноз'],
+};
 function effect(kind, title) {
   const warn = 'Громкий звук, вспышка и тряска на экране ПК.';
-  if (kind === 'scream') {
+  if (kind in scenes) {
+    const hint = 'Анимация на ПК. Остановить можно кнопкой «Стоп» или Esc.';
+    sheet(title, hint, () => `/${kind} ${seconds.value} ${end.value}`.trim());
+    const seconds = number('Секунды · от 4 до 60',10,4,60);
+    const end = choice('В конце',[['','Без скримера'],['scream','Случайный скример'],...faces]);
+    end.onchange = () => { $('note').textContent = end.value ? hint + ' В конце — громкий звук, вспышка и тряска.' : hint; };
+  } else if (kind === 'scream') {
     sheet(title, warn, () => ['/scream', face.value, seconds.value === '0' ? '' : seconds.value].filter(Boolean).join(' '));
-    const face = choice('Вариант', [['','Случайный'],['#1','Призрак'],['#2','Демон'],['#3','Кукла']]);
+    const face = choice('Вариант', [['','Случайный'],...faces]);
     const seconds = number('Секунды · 0 — один крик',0,0,30);
   } else if (kind === 'trap') {
     sheet(title,'До 5 минут. Сработает при следующем вводе. Нужно разрешение ALARM_ACTIVITY на ПК.', () => `/trap ${variant.value}`.trim());
-    const variant = choice('Действие', [['','Скример'],['bsod','Синий экран'],['update','Обновление со скримером'],['off','Снять засаду']]);
+    const variant = choice('Действие', [['','Случайный скример'],...faces,['bsod','Синий экран'],['update','Обновление со скримером'],['off','Снять засаду']]);
   } else if (kind === 'knock') {
     sheet(title,'Для серии — 5 повторов с интервалами от 25 до 75 секунд.', () => `/knock ${side.value}`.trim());
     const side = choice('Звук', [['','По центру'],['left','Слева'],['right','Справа'],['loop','Серия'],['off','Остановить']]);
@@ -184,8 +202,9 @@ function effect(kind, title) {
   }
 }
 for (const [key,icon,title,info] of [
-  ['scream','ghost','Скример','Лицо и крик'],['knock','door','Стук','Слева или справа'],
+  ['scream','ghost','Скример','7 вариантов'],['knock','door','Стук','Слева или справа'],
   ['bsod','monitor','Синий экран','Имитация сбоя'],['fakeupdate','refresh','Обновление','Зависнуть на 99%'],
+  ...Object.entries(scenes).map(([key, labels]) => [key, key, ...labels]),
   ['trap','target','Засада','При движении мыши'],['say','wave','Озвучить','Голос Windows'],
   ['creep','ghost','Жуткий голос','Медленная речь'],['type','type','Печать','Красный текст'],['matrix','code','Матрица','Зелёный текст'],
 ]) {
@@ -194,7 +213,8 @@ for (const [key,icon,title,info] of [
   btn.id = key;
   btn.append(title, Object.assign(document.createElement('small'),{textContent:info}));
   btn.onclick = () => effect(key,title);
-  $(['say','creep','type','matrix'].includes(key) ? 'messages' : 'effects').append(btn);
+  const group = ['say','creep','type','matrix'].includes(key) ? 'messages' : 'effects';
+  $(key in scenes ? 'scenes' : group).append(btn);
 }
 const off = document.createElement('button');
 off.dataset.icon = 'x';

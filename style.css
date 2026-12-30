@@ -50,6 +50,8 @@ small {margin:0;font-size:12px}
 .tiles button {flex-direction:column;align-items:start;text-align:left;gap:3px;padding:14px 12px;font-size:15px;line-height:1.2;overflow-wrap:anywhere;border-radius:17px}
 .tiles .icon {color:var(--accent);width:25px;height:25px;margin-bottom:9px}
 #effects button:nth-child(4n+1) .icon,#effects button:nth-child(4n) .icon {color:#ff9d87}
+#scenes button:nth-child(odd) .icon {color:#ffd27f}
+#scenes button:nth-child(even) .icon {color:#82d8ea}
 #messages .icon,#effects button:nth-child(2) .icon {color:#c3a2ff}
 output {color:var(--accent);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 input[type=range] {width:100%;margin:0;accent-color:var(--accent);height:40px}

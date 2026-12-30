@@ -162,7 +162,10 @@ function alarm(now) {
 $('schedule').onclick = () => alarm(false);
 $('now').onclick = () => alarm(true);
 
-const faces = ['Призрак','Демон','Кукла','Оскал','Циклоп','Паук','Глитч']
+const faces = [
+  'Призрак','Демон','Кукла','Оскал','Циклоп','Паук','Глитч',
+  'Оборотень','Банши','Богомол','Рогач','Шут','Фантом','Механик','Легион',
+]
   .map((name, i) => [`#${i+1}`, `#${i+1} · ${name}`]);
 const scenes = {
   cats: ['Котопад','Коты заполняют экран'],
@@ -171,13 +174,13 @@ const scenes = {
   scan: ['Сонный сканер','Шуточный диагноз'],
 };
 function effect(kind, title) {
-  const warn = 'Громкий звук, вспышка и тряска на экране ПК.';
+  const warn = 'Лицо резко выпрыгнет на экран ПК под громкий звук. Остановка — Esc.';
   if (kind in scenes) {
     const hint = 'Анимация на ПК. Остановить можно кнопкой «Стоп» или Esc.';
     sheet(title, hint, () => `/${kind} ${seconds.value} ${end.value}`.trim());
     const seconds = number('Секунды · от 4 до 60',10,4,60);
     const end = choice('В конце',[['','Без скримера'],['scream','Случайный скример'],...faces]);
-    end.onchange = () => { $('note').textContent = end.value ? hint + ' В конце — громкий звук, вспышка и тряска.' : hint; };
+    end.onchange = () => { $('note').textContent = end.value ? hint + ' В конце — резкое приближение и громкий звук.' : hint; };
   } else if (kind === 'scream') {
     sheet(title, warn, () => ['/scream', face.value, seconds.value === '0' ? '' : seconds.value].filter(Boolean).join(' '));
     const face = choice('Вариант', [['','Случайный'],...faces]);
@@ -202,7 +205,7 @@ function effect(kind, title) {
   }
 }
 for (const [key,icon,title,info] of [
-  ['scream','ghost','Скример','7 вариантов'],['knock','door','Стук','Слева или справа'],
+  ['scream','ghost','Скример',`${faces.length} вариантов`],['knock','door','Стук','Слева или справа'],
   ['bsod','monitor','Синий экран','Имитация сбоя'],['fakeupdate','refresh','Обновление','Зависнуть на 99%'],
   ...Object.entries(scenes).map(([key, labels]) => [key, key, ...labels]),
   ['trap','target','Засада','При движении мыши'],['say','wave','Озвучить','Голос Windows'],
